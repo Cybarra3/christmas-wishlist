@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christmas Wishlist 🎄</title>
+
+<!-- Image download library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root {
+  --red: #a51d2d;
+  --dark-red: #741321;
+  --green: #174b35;
+  --gold: #d9b66f;
+  --cream: #fffaf0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at top, #286044, #102b20 70%);
+  min-height: 100vh;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snow span {
+  position: absolute;
+  top: -30px;
+  color: white;
+  animation: fall linear infinite;
+  opacity: .75;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.container {
+  width: min(900px, 94%);
+  margin: 35px auto;
+  position: relative;
+  z-index: 1;
+}
+
+.wishlist {
+  background: var(--cream);
+  color: #26392e;
+  border: 5px double var(--gold);
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.header {
+  text-align: center;
+  padding: 15px 0 25px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.header .decoration {
+  font-size: 36px;
+  letter-spacing: 10px;
+}
+
+.header h1 {
+  color: var(--red);
+  font-size: clamp(35px, 7vw, 58px);
+  margin: 12px 0;
+}
+
+.header p {
+  color: var(--green);
+  font-size: 18px;
+}
+
+.name {
+  text-align: center;
+  margin: 22px 0;
+}
+
+.name input {
+  border: none;
+  border-bottom: 1px solid var(--gold);
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 20px;
+  width: min(300px, 90%);
+  padding: 8px;
+  color: var(--green);
+}
+
+.section-title {
+  color: var(--red);
+  text-align: center;
+  font-size: 24px;
+  margin: 25px 0;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.gift {
+  background: white;
+  border: 1px solid #e8d8b5;
+  border-radius: 12px;
+  padding: 18px;
+  position: relative;
+  min-width: 0;
+}
+
+.gift-number {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.gift h3 {
+  color: var(--green);
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.gift p {
+  color: #657166;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.gift a {
+  color: var(--red);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.gift .price {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.delete-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: #f8e7e7;
+  color: var(--red);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 5px 8px;
+}
+
+.footer {
+  text-align: center;
+  border-top: 2px solid var(--gold);
+  margin-top: 30px;
+  padding-top: 22px;
+  color: var(--green);
+}
+
+.footer .holly { font-size: 27px; }
+
+.controls {
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 22px;
+}
+
+.controls h2 {
+  text-align: center;
+  color: var(--gold);
+}
+
+.controls label {
+  display: block;
+  margin: 12px 0 5px;
+}
+
+.controls input, .controls textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.controls textarea { resize: vertical; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: center;
+}
+
+button.action {
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 12px 19px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.action:hover {
+  background: var(--dark-red);
+}
+
+button.music {
+  background: var(--green);
+}
+
+.music-status {
+  text-align: center;
+  color: #f5e3b7;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+@media(max-width: 550px) {
+  .wishlist { padding: 18px; }
+  .gift-grid { grid-template-columns: 1fr; }
+  .container { margin: 15px auto; }
+}
+
+@media print {
+  body { background: white; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="container">
+
+  <!-- THIS IS THE AREA SAVED AS AN IMAGE -->
+  <main class="wishlist" id="wishlist">
+
+    <header class="header">
+      <div class="decoration">🎄 ✨ 🎁 ✨ 🎄</div>
+      <h1>Christmas Wishlist</h1>
+      <p>All I want for Christmas...</p>
+    </header>
+
+    <div class="name">
+      <label style="color:#174b35;">Made with love for:</label><br>
+      <input id="wishlistName"
+        placeholder="Enter your name"
+        value="My Christmas Wishlist">
+    </div>
+
+    <h2 class="section-title">🎁 My Christmas Wishes 🎁</h2>
+
+    <div class="gift-grid" id="giftGrid"></div>
+
+    <footer class="footer">
+      <div class="holly">🌲 ❄️ 🌲</div>
+      <p>Merry Christmas & Happy Holidays!</p>
+      <p>May your holidays be filled with joy, love and magic.</p>
+      <div>❤️ 🎅 🎄 ❤️</div>
+    </footer>
+
+  </main>
+  <!-- END OF IMAGE AREA -->
+
+  <section class="controls">
+    <h2>🎁 Customize Your Wishlist</h2>
+
+    <label for="giftName">Gift name</label>
+    <input id="giftName" placeholder="Example: PlayStation 5">
+
+    <label for="giftDescription">Description</label>
+    <textarea id="giftDescription" rows="2"
+      placeholder="Add details about the gift..."></textarea>
+
+    <label for="giftPrice">Price (optional)</label>
+    <input id="giftPrice" placeholder="Example: $499.99">
+
+    <label for="giftLink">Product link (optional)</label>
+    <input id="giftLink" type="url"
+      placeholder="https://example.com/product">
+
+    <div class="button-row">
+      <button class="action" onclick="addGift()">
+        ➕ Add Gift
+      </button>
+    </div>
+
+    <div class="button-row">
+      <button class="action music" id="musicButton"
+        onclick="toggleMusic()">
+        ▶ Play Christmas Music
+      </button>
+
+      <button class="action" onclick="saveWishlist()">
+        📸 Save Wishlist as Image
+      </button>
+    </div>
+
+    <p class="music-status" id="musicStatus">
+      Christmas music is ready! Press Play to start.
+    </p>
+  </section>
+
+</div>
+
+<!-- Add your own Christmas MP3 file to the repository -->
+<audio id="christmasMusic" loop preload="none">
+  <source src="christmas-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Starter wishlist items.
+// Edit these examples or add your own through the form.
+
+let gifts = [
+  {
+    name: "Gift Idea #1",
+    description: "Add your Christmas gift idea here.",
+    price: "",
+    link: ""
+  },
+  {
+    name: "Gift Idea #2",
+    description: "Something I've been wanting!",
+    price: "",
+    link: ""
+  },
+  {
+    name: "Gift Idea #3",
+    description: "My next Christmas wish.",
+    price: "",
+    link: ""
+  },
+  {
+    name: "Gift Idea #4",
+    description: "A little something special.",
+    price: "",
+    link: ""
+  }
+];
+
+const grid = document.getElementById("giftGrid");
+
+function renderGifts() {
+  grid.innerHTML = "";
+
+  gifts.forEach((gift, index) => {
+    const card = document.createElement("article");
+    card.className = "gift";
+
+    const number = document.createElement("div");
+    number.className = "gift-number";
+    number.textContent = `CHRISTMAS WISH #${index + 1}`;
+
+    const heading = document.createElement("h3");
+    heading.textContent = "🎁 " + gift.name;
+
+    const description = document.createElement("p");
+    description.textContent = gift.description;
+
+    card.append(number, heading, description);
+
+    if (gift.price) {
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = gift.price;
+      card.append(price);
+    }
+
+    if (gift.link) {
+      const link = document.createElement("a");
+      link.href = gift.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View Gift ↗";
+      card.append(link);
+    }
+
+    const remove = document.createElement("button");
+    remove.className = "delete-button";
+    remove.textContent = "✕";
+    remove.title = "Remove gift";
+    remove.setAttribute("aria-label", "Remove " + gift.name);
+    remove.onclick = () => {
+      gifts.splice(index, 1);
+      renderGifts();
+    };
+
+    card.append(remove);
+    grid.append(card);
+  });
+}
+
+function addGift() {
+  const name = document.getElementById("giftName").value.trim();
+  const description = document.getElementById("giftDescription").value.trim();
+  const price = document.getElementById("giftPrice").value.trim();
+  const link = document.getElementById("giftLink").value.trim();
+
+  if (!name) {
+    alert("Please enter a gift name first!");
+    return;
+  }
+
+  if (link) {
+    try {
+      const parsed = new URL(link);
+      if (!["http:", "https:"].includes(parsed.protocol)) {
+        throw new Error("Invalid link");
+      }
+    } catch {
+      alert("Please enter a valid website link.");
+      return;
+    }
+  }
+
+  gifts.push({
+    name,
+    description: description || "A Christmas wish!",
+    price,
+    link
+  });
+
+  document.getElementById("giftName").value = "";
+  document.getElementById("giftDescription").value = "";
+  document.getElementById("giftPrice").value = "";
+  document.getElementById("giftLink").value = "";
+
+  renderGifts();
+}
+
+// Save just the wishlist, not the editing controls.
+async function saveWishlist() {
+  const button = document.querySelector(
+    'button[onclick="saveWishlist()"]'
+  );
+
+  if (typeof html2canvas === "undefined") {
+    alert("Image library could not load. Check your internet connection.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating image...";
+
+  try {
+    const canvas = await html2canvas(
+      document.getElementById("wishlist"),
+      {
+        scale: 2,
+        backgroundColor: "#fffaf0",
+        useCORS: true
+      }
+    );
+
+    const link = document.createElement("a");
+    link.download = "My-Christmas-Wishlist.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+
+  } catch (error) {
+    console.error(error);
+    alert("Unable to create image. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "📸 Save Wishlist as Image";
+  }
+}
+
+// Christmas music controls.
+const music = document.getElementById("christmasMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = "⏸ Pause Christmas Music";
+      musicStatus.textContent = "🎶 Playing Christmas music! 🎄";
+    } catch (error) {
+      musicStatus.textContent =
+        "Could not play music. Make sure christmas-song.mp3 is uploaded.";
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = "▶ Play Christmas Music";
+    musicStatus.textContent = "Music paused.";
+  }
+}
+
+music.addEventListener("ended", () => {
+  // The audio element also has loop enabled.
+  musicButton.textContent = "⏸ Pause Christmas Music";
+});
+
+// Generate falling snowflakes.
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 35; i++) {
+  const flake = document.createElement("span");
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (10 + Math.random() * 18) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+  flake.style.animationDelay = (-Math.random() * 15) + "s";
+  snow.appendChild(flake);
+}
+
+// Initial display.
+renderGifts();
+
+</script>
+
+</body>
+</html>
